@@ -35,3 +35,29 @@
 nav{gap:22px}
 @media(max-width:1200px){.header{height:112px}.brand{width:285px;height:96px;flex-basis:285px}nav{gap:13px;font-size:9px}}
 @media(max-width:700px){.header{height:92px}.brand{width:245px;height:84px;flex-basis:245px}nav{top:91px}}
+
+
+/* PHOTO-LED LEGACY HOMEPAGE — approved visual direction */
+.hero-grid{grid-template-columns:1.02fr .98fr;gap:48px}
+.hero-photo{height:500px;position:relative;overflow:hidden;border:1px solid #b99b695c;background:#202629}
+.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101416d9 0%,#10141612 55%),linear-gradient(90deg,#10141635,transparent 70%)}
+.hero-photo>img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.photo-overlay{position:absolute;z-index:1;left:30px;right:26px;bottom:34px;display:flex;flex-direction:column;align-items:flex-start}
+.photo-overlay span,.photo-overlay small{font:700 9px var(--display);letter-spacing:.2em;color:#e1c894}
+.photo-overlay strong{font:500 clamp(30px,3.5vw,46px)/1.08 var(--serif);color:#fff;margin:12px 0}
+.photo-story{background:#e9e4d9;padding-top:100px;padding-bottom:105px}
+.photo-story-head{max-width:760px;margin-bottom:42px}
+.photo-story-head h2{font:500 clamp(36px,4.7vw,58px)/1.17 var(--serif);letter-spacing:-.03em;margin:0 0 18px;color:#202629}
+.photo-story-head h2 em{font-style:normal;color:#9b8258}
+.photo-story-head>p:last-child{max-width:640px;color:#606866;font-size:14px}
+.photo-story-grid{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:18px}
+.photo-card{position:relative;min-height:390px;overflow:hidden;background:#171b1d;color:#fff}
+.photo-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101416ed 0%,#10141618 68%)}
+.photo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.photo-card:hover img{transform:scale(1.045)}
+.photo-card>div{position:absolute;z-index:1;left:24px;right:22px;bottom:24px}
+.photo-card span{font:700 8px var(--display);letter-spacing:.18em;color:#d0b783}
+.photo-card h3{font:500 29px var(--serif);margin:8px 0}
+.photo-card p{font-size:12px;line-height:1.65;color:#e0e1dc;margin:0;max-width:300px}
+@media(max-width:900px){.hero-photo{height:430px}.photo-story-grid{grid-template-columns:1fr 1fr}.photo-card:first-child{grid-column:span 2;min-height:350px}}
+@media(max-width:700px){.hero-grid{grid-template-columns:1fr}.hero-photo{height:360px}.photo-story{padding:76px 0}.photo-story-grid{grid-template-columns:1fr}.photo-card:first-child{grid-column:auto}.photo-card{min-height:330px}}
