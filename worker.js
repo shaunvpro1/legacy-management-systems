@@ -1,24 +1,14 @@
 export default {
   async fetch(request, env) {
-    const response = await env.ASSETS.fetch(request);
-    const pathname = new URL(request.url).pathname;
-
-    if (pathname === "/" || pathname.endsWith(".html")) {
-      const headers = new Headers(response.headers);
-
-      // The Worker is rebuilding the response body. Remove transport headers
-      // that may no longer describe the body after it passes through the Worker.
-      headers.delete("Content-Encoding");
-      headers.delete("Content-Length");
-      headers.set("Content-Type", "text/html; charset=utf-8");
-
-      return new Response(response.body, {
-        status: response.status,
-        statusText: response.statusText,
-        headers
-      });
+    // With html_handling set to "none", the root URL must be mapped
+    // explicitly to the homepage asset.
+    const url = new URL(request.url);
+    if (url.pathname === "/") {
+      url.pathname = "/index.html";
     }
 
-    return response;
+    // Let Cloudflare Static Assets serve the file with its native
+    // content type, encoding, cache and status headers unchanged.
+    return env.ASSETS.fetch(new Request(url, request));
   }
 };
