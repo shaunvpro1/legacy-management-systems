@@ -92,3 +92,8 @@ nav{gap:22px}
 .geo-copy li:before{content:"✳";color:var(--gold2);padding-right:11px}
 @media(max-width:800px){.conqor-feature-grid,.geo-feature{grid-template-columns:1fr}.conqor-image-card{min-height:390px}.geo-photo,.geo-photo img{min-height:320px;height:320px}.geo-copy{padding:34px 26px}}
 @media(max-width:600px){.conqor-showcase{padding:76px 0}.conqor-banner{text-align:left;margin-bottom:35px}.conqor-image-card{min-height:350px}.conqor-image-copy{left:22px;right:22px;bottom:22px}}
+
+
+/* Approved LMS positioning line beneath the CONQOR hero headline. */
+.hero-positioning{font:800 clamp(11px,1.15vw,14px)/1.6 var(--display);letter-spacing:.11em;color:var(--gold2);max-width:620px;margin:22px 0 -12px}
+@media(max-width:700px){.hero-positioning{font-size:11px;letter-spacing:.08em;margin:20px 0 -12px}}
